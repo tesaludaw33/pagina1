@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vinos Los Mellos – Catálogo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --burgundy: #6b1a1a;
+      --gold: #c9a94e;
+      --cream: #f5efe6;
+      --dark: #1a0a02;
+      --mid: #3d1a06;
+      --light-text: #f5efe6;
+      --muted: #a08060;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(160deg, var(--dark) 0%, var(--mid) 55%, #6b2a0a 100%);
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 80%, rgba(201,169,78,0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(201,169,78,0.06) 0%, transparent 40%);
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+    .hero-emblem {
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      margin: 0 auto 1.5rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 52px;
+      background: rgba(201,169,78,0.08);
+      animation: pulse 3s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(201,169,78,0.3); }
+      50% { box-shadow: 0 0 0 18px rgba(201,169,78,0); }
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 6vw, 3.5rem);
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+    .hero-sub {
+      font-size: 1rem;
+      color: rgba(245,239,230,0.65);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: rgba(245,239,230,0.8);
+      line-height: 1.7;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--dark);
+      padding: 0.75rem 2rem;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-btn {
+      padding: 7px 20px;
+      border-radius: 30px;
+      border: 1px solid rgba(201,169,78,0.3);
+      background: transparent;
+      color: rgba(245,239,230,0.7);
+      font-family: 'Lato', sans-serif;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--gold);
+      color: var(--dark);
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* ── SECTION HEADER ── */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 1rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    /* ── CATALOG GRID ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+      margin-bottom: 3rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(26,10,2,0.08);
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: pointer;
+      border: 1px solid rgba(201,169,78,0.15);
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(107,26,26,0.18);
+      border-color: var(--gold);
+    }
+    .card-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+    .card-placeholder {
+      width: 100%;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 72px;
+    }
+    .card-body { padding: 16px 18px 18px; }
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 5px;
+    }
+    .card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .badge-tinto { background: #fce8e8; color: #7a1a1a; }
+    .badge-rosado { background: #fce8f3; color: #8a2a5a; }
+    .badge-especial { background: #e8effe; color: #1a3a8a; }
+    .badge-crema { background: #fef3e2; color: #7a4a0a; }
+
+    .card-cta {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--burgundy);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      padding: 4px 0;
+      border-bottom: 1px solid var(--burgundy);
+      transition: color 0.2s;
+    }
+    .card-cta:hover { color: var(--gold); border-color: var(--gold); }
+
+    /* ── PRESENTACIONES ── */
+    .pres-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 3rem;
+    }
+    .pres-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px 16px;
+      text-align: center;
+      border: 1px solid rgba(201,169,78,0.2);
+    }
+    .pres-icon { font-size: 36px; margin-bottom: 10px; }
+    .pres-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+    .pres-desc { font-size: 12px; color: var(--muted); }
+
+    /* ── CONTACT BAR ── */
+    .contact {
+      background: linear-gradient(135deg, var(--dark), var(--mid));
+      padding: 3rem 2rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+    .contact h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .contact p { color: rgba(245,239,230,0.7); margin-bottom: 1.5rem; font-size: 1rem; }
+    .contact-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--dark);
+      border: none;
+      padding: 12px 32px;
+      border-radius: 6px;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1.5px solid var(--gold);
+      padding: 12px 32px;
+      border-radius: 6px;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { background: var(--gold); color: var(--dark); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      padding: 1.5rem 2rem;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(245,239,230,0.35);
+      letter-spacing: 1px;
+    }
+
+    /* ── HIDDEN ── */
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-emblem">🍷</div>
+      <h1>Vinos Los Mellos</h1>
+      <p class="hero-sub">Artesanal · Cali, Colombia</p>
+      <p>Vino de calidad directo a tu mesa. Sabores únicos elaborados con pasión y tradición vitivinícola.</p>
+    </div>
+  </header>
+
+  <!-- NAV FILTER -->
+  <nav>
+    <button class="nav-btn active" onclick="filter('todos', this)">Todos</button>
+    <button class="nav-btn" onclick="filter('tinto', this)">Tinto</button>
+    <button class="nav-btn" onclick="filter('rosado', this)">Rosado</button>
+    <button class="nav-btn" onclick="filter('crema', this)">Crema</button>
+    <button class="nav-btn" onclick="filter('especial', this)">Edición Especial</button>
+  </nav>
+
+  <!-- CATALOGO -->
+  <section class="section">
+    <h2 class="section-title">🍇 Catálogo de Vinos</h2>
+    <div class="grid" id="catalog">
+
+      <div class="card" data-cat="tinto">
+        <div class="card-placeholder" style="background:linear-gradient(160deg,#2d0808,#1a0303);">🍷</div>
+        <div class="card-body">
+          <div class="card-name">Tinto Clásico</div>
+          <div class="card-desc">Intenso y aterciopelado. Notas de frutos rojos, ciruela y toque de barrica. El favorito de la casa.</div>
+          <div class="card-footer">
+            <span class="badge badge-tinto">Tinto · 3L</span>
+            <button class="card-cta" onclick="contactar('Tinto Clásico')">Pedir →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="tinto">
+        <div class="card-placeholder" style="background:linear-gradient(160deg,#4a1010,#220505);">🍇</div>
+        <div class="card-body">
+          <div class="card-name">Tinto Premium</div>
+          <div class="card-desc">Selección especial de uva. Cuerpo robusto, taninos suaves y larga persistencia en boca.</div>
+          <div class="card-footer">
+            <span class="badge badge-tinto">Tinto · 3L</span>
+            <button class="card-cta" onclick="contactar('Tinto Premium')">Pedir →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="rosado">
+        <div class="card-placeholder" style="background:linear-gradient(160deg,#5a1040,#2a0818);">🌹</div>
+        <div class="card-body">
+          <div class="card-name">Rosado Suave</div>
+          <div class="card-desc">Ligero, fresco y afrutado. Notas de fresa y durazno. Perfecto para celebraciones veraniegas.</div>
+          <div class="card-footer">
+            <span class="badge badge-rosado">Rosado · 3L</span>
+            <button class="card-cta" onclick="contactar('Rosado Suave')">Pedir →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="crema">
+        <div class="card-placeholder" style="background:linear-gradient(160deg,#7a5a30,#3d2a10);">🥛</div>
+        <div class="card-body">
+          <div class="card-name">Vino Crema</div>
+          <div class="card-desc">Suave y cremoso con notas dulces. Textura única e irresistible. Una experiencia diferente.</div>
+          <div class="card-footer">
+            <span class="badge badge-crema">Crema · 3L</span>
+            <button class="card-cta" onclick="contactar('Vino Crema')">Pedir →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="especial">
+        <div class="card-placeholder" style="background:linear-gradient(160deg,#0a2060,#050e30);">💙</div>
+        <div class="card-body">
+          <div class="card-name">Edición Azul</div>
+          <div class="card-desc">Presentación exclusiva en garrafa azul. Sabor distintivo, envase llamativo. Ideal para regalo.</div>
+          <div class="card-footer">
+            <span class="badge badge-especial">Especial · 3L</span>
+            <button class="card-cta" onclick="contactar('Edición Azul')">Pedir →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="tinto">
+        <div class="card-placeholder" style="background:linear-gradient(160deg,#3d1a06,#1a0a02);">🛢️</div>
+        <div class="card-body">
+          <div class="card-name">Tinto Reserva</div>
+          <div class="card-desc">Reposo prolongado para un sabor más complejo. Profundo y elegante. Para momentos especiales.</div>
+          <div class="card-footer">
+            <span class="badge badge-tinto">Tinto · 3L</span>
+            <button class="card-cta" onclick="contactar('Tinto Reserva')">Pedir →</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PRESENTACIONES -->
+    <h2 class="section-title">📦 Presentaciones</h2>
+    <div class="pres-grid">
+      <div class="pres-card">
+        <div class="pres-icon">🧴</div>
+        <div class="pres-name">Garrafa 3L</div>
+        <div class="pres-desc">Para reuniones y eventos. La más popular.</div>
+      </div>
+      <div class="pres-card">
+        <div class="pres-icon">🍾</div>
+        <div class="pres-name">Botella 750ml</div>
+        <div class="pres-desc">Para momentos íntimos y especiales.</div>
+      </div>
+      <div class="pres-card">
+        <div class="pres-icon">📦</div>
+        <div class="pres-name">Caja x6</div>
+        <div class="pres-desc">Mejor precio por unidad. Ideal para eventos.</div>
+      </div>
+      <div class="pres-card">
+        <div class="pres-icon">🎁</div>
+        <div class="pres-name">Pack Regalo</div>
+        <div class="pres-desc">Presentación especial con lazo y tarjeta.</div>
+      </div>
+      <div class="pres-card">
+        <div class="pres-icon">🚚</div>
+        <div class="pres-name">Domicilio</div>
+        <div class="pres-desc">Cali y municipios cercanos.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <div class="contact">
+    <h2>¿Listo para brindar?</h2>
+    <p>Pedidos al por mayor, eventos y domicilios en Cali · Atención personalizada</p>
+    <div class="contact-btns">
+      <a class="btn-primary" href="https://wa.me/573188190386?text=Hola,%20quiero%20hacer%20un%20pedido%20de%20Vinos%20Los%20Mellos" target="_blank">
+        📲 WhatsApp
+      </a>
+      <a class="btn-outline" href="mailto:vinoslosmellos@gmail.com">
+        ✉️ Email
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Vinos Los Mellos · Cali, Colombia &nbsp;|&nbsp; Consumo responsable de bebidas alcohólicas. Prohibida la venta a menores de 18 años.
+  </footer>
+
+  <script>
+    function filter(cat, btn) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.card').forEach(c => {
+        if (cat === 'todos' || c.dataset.cat === cat) {
+          c.classList.remove('hidden');
+        } else {
+          c.classList.add('hidden');
+        }
+      });
+    }
+
+    function contactar(producto) {
+      const msg = encodeURIComponent(`Hola, me interesa el ${producto} de Vinos Los Mellos. ¿Cuál es el precio y disponibilidad?`);
+      window.open(`https://wa.me/573188190386?text=${msg}`, '_blank');
+    }
+  </script>
+</body>
+</html>
